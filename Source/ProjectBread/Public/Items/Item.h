@@ -17,14 +17,15 @@ public:
 	
 protected:
 	virtual void BeginPlay() override;
-private: 
-	UPROPERTY(VisibleInstanceOnly)
-	float runtime;
 	
-	UPROPERTY(EditAnywhere)
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Sin Params")
 	float amplitude = 0.25f;
 	
-	UPROPERTY(EditAnywhere)
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Sin Params")
 	float timeConstant = 5.f;
+	
+private: 
+	UPROPERTY(VisibleInstanceOnly,  BlueprintReadOnly, meta = (AllowPrivateAccess = "true"))
+	float runtime;
 };
 
