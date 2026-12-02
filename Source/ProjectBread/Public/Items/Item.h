@@ -19,7 +19,11 @@ protected:
 	virtual void BeginPlay() override;
 private: 
 	float runtime;
+	
+	UPROPERTY(EditAnywhere)
 	float amplitude = 0.25f;
+	
+	UPROPERTY(EditAnywhere)
 	float timeConstant = 5.f;
 };
 

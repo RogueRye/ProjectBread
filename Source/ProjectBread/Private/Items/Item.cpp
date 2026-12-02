@@ -21,12 +21,10 @@ void AItem::Tick(float DeltaTime)
 	Super::Tick(DeltaTime);
 	runtime += DeltaTime;
 	
-	float sine = FMath::Sin(runtime * timeConstant);
-	float cosine = FMath::Cos(runtime * timeConstant);
+	float sine = FMath::Sin(runtime * timeConstant) * amplitude;
 	
-	AddActorWorldOffset(FVector(sine, 0.f, sine));
-	AddActorWorldRotation(FRotator(cosine, 0.f, cosine));
-	//AddActorWorldRotation(FRotator(moveRate, moveRate, moveRate));
+	AddActorWorldOffset(FVector(0.f, 0.f, sine));
+	//AddActorWorldRotation(FRotator(cosine, 0.f, cosine));
 	FVector forward = GetActorLocation() + (GetActorForwardVector() * 50.f);
 	DRAW_SPHERE_SingleFrame(GetActorLocation())
 	DRAW_VECTOR_SingleFrame(GetActorLocation(), forward);
