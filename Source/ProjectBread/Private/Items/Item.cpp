@@ -14,15 +14,16 @@ AItem::AItem()
 void AItem::BeginPlay()
 {
 	Super::BeginPlay();
-	
-	FVector forward = GetActorLocation() + (GetActorForwardVector() * 100.f);
-	DRAW_VECTOR(GetActorLocation(), forward);
-	DRAW_SPHERE(GetActorLocation(), FColor::Red);
 }
 
 void AItem::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
-	
+	float moveRate = 10.f * DeltaTime;
+	AddActorWorldOffset(FVector(moveRate, 0.0f, 0.0f));
+	//AddActorWorldRotation(FRotator(moveRate, moveRate, moveRate));
+	FVector forward = GetActorLocation() + (GetActorForwardVector() * 50.f);
+	DRAW_SPHERE_SingleFrame(GetActorLocation())
+	DRAW_VECTOR_SingleFrame(GetActorLocation(), forward);
 }
 
