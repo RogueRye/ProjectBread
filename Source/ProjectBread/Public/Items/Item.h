@@ -18,6 +18,7 @@ public:
 protected:
 	virtual void BeginPlay() override;
 private: 
+	UPROPERTY(VisibleInstanceOnly)
 	float runtime;
 	
 	UPROPERTY(EditAnywhere)
