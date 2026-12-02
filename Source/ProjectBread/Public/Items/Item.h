@@ -17,4 +17,9 @@ public:
 	
 protected:
 	virtual void BeginPlay() override;
+private: 
+	float runtime;
+	float amplitude = 0.25f;
+	float timeConstant = 5.f;
 };
+
