@@ -29,8 +29,18 @@ protected:
 	
 	UFUNCTION(BlueprintPure, Category="Sin Params")
 	float TransformedCos();
+	
+	template<typename T>
+	T Avg(T First, T Second);
+	
 private: 
 	UPROPERTY(VisibleInstanceOnly,  BlueprintReadOnly, meta = (AllowPrivateAccess = "true"))
 	float runtime;
 };
+
+template <typename T>
+T AItem::Avg(T First, T Second)
+{
+	return (First + Second) / 2;
+}
 
