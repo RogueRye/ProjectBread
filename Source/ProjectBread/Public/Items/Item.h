@@ -36,6 +36,9 @@ protected:
 private: 
 	UPROPERTY(VisibleInstanceOnly,  BlueprintReadOnly, meta = (AllowPrivateAccess = "true"))
 	float runtime;
+	
+	UPROPERTY(VisibleAnywhere)
+	UStaticMeshComponent* ItemMesh;
 };
 
 template <typename T>
